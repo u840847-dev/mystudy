@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LARRY 慶豐｜AI LINE 貼圖創作心得</title>
+<meta name="description" content="LARRY 慶豐的 AI LINE 貼圖作品與創作心得：Mimi Pals 全螢幕貼圖、Q 版貼圖與學習成長。">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffd5d5;--bar:#fdaaaa;--ink:#1f2a44;--card:#fff;--b:#3a6f43;--bt:#fff;--p:#2f5d37;--ln:#fdaaaa}
+@media(prefers-color-scheme:dark){:root{--bg:#1d3526;--bar:#14261b;--ink:#f3ecdc;--card:#27452f;--b:#59ac77;--bt:#0b1f12;--p:#ffc4c4;--ln:#3a6f43}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 20px/1.9 "Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif}
+button{font:700 20px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;min-height:56px;padding:0 20px;border:0;border-radius:16px;background:var(--b);color:var(--bt);cursor:pointer}
+button:disabled{opacity:.4}
+button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;background:var(--bar);border-bottom:2px solid var(--ln)}
+.top span{font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:10px 14px;background:var(--bar);border-top:2px solid var(--ln)}
+.bar button{min-height:60px}
+#warn{max-width:820px;margin:12px auto}
+#pg{max-width:860px;margin:0 auto;padding:18px 16px 120px}
+#pg.in{animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+h1{font-size:30px;line-height:1.4;margin:.3em 0 .6em;color:var(--p);outline:0}
+h3{font-size:22px;line-height:1.6;margin:0 0 .4em}
+.k{margin:0;font-weight:900;color:var(--b)}
+.c{background:var(--card);border:2px solid var(--ln);border-radius:20px;padding:18px 20px;margin:0 0 18px}
+.c p{margin:.4em 0}
+.hero{text-align:center}
+.hero .th{max-width:360px;margin:0 auto 10px}
+.fl{animation:fl 3.2s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.g{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin:0 0 18px}
+@media(min-width:700px){.g.w{grid-template-columns:repeat(4,1fr)}.g.p{grid-template-columns:repeat(2,1fr)}}
+.th{display:block;width:100%;min-height:0;padding:0;overflow:hidden;background:#fff;border:2px solid var(--ln);border-radius:18px}
+.cr{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:var(--r)}
+.cr img{position:absolute;max-width:none;height:auto;display:block}
+.th>img{display:block;width:100%}
+.g.p .th>img,.g.ph .th>img{aspect-ratio:4/3;object-fit:cover}
+.g.p .th>img{aspect-ratio:1;object-position:top}
+.q .th{background:#fff}.big{max-width:420px;margin:0 auto}.g.p .th>img{object-fit:contain}.g.p .th:nth-of-type(odd)>img{object-fit:cover}
+.lab{text-align:center;margin:.2em 0 0;font-weight:700}
+.cap{text-align:center;font-weight:700}
+.mk{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+video{width:100%;max-height:70vh;border-radius:16px;background:#000}
+#lb,#toc{position:fixed;inset:0;z-index:9;display:none;background:rgba(10,16,30,.92);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:14px;overflow:auto}
+#lb.on,#toc.on{display:flex}
+#lb .cr{width:min(92vw,calc(70vh*var(--r)));background:#fff}
+#lb img.s{max-width:92vw;max-height:70vh;border-radius:12px;background:#fff}
+#lb .r{display:flex;gap:10px}
+#toc ol{list-style:none;margin:0;padding:0;width:min(560px,100%);display:grid;gap:8px}
+#toc li button{width:100%;text-align:left}
+#toc h2{margin:0;font-size:26px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="top"><button id="home">回首頁</button><span id="no" aria-live="polite"></span></div>
+<p id="warn" class="c" hidden role="alert"><b>圖片沒有顯示？</b>請先把壓縮檔「全部解壓縮」，並讓 index.html 和 assets 資料夾放在同一個地方，再開啟 index.html。</p>
+<main id="pg" aria-live="polite"></main>
+<nav class="bar" aria-label="翻頁"><button id="pv">上一頁</button><button id="tc">目錄</button><button id="nx">下一頁</button></nav>
+<div id="lb" role="dialog" aria-modal="true" aria-label="放大看"><div id="lbc"></div><p id="lbp" class="cap"></p><div class="r"><button id="lp">上一張</button><button id="lc">關閉</button><button id="ln">下一張</button></div></div>
+<div id="toc" role="dialog" aria-modal="true" aria-label="目錄"><h2>想看哪一頁？</h2><ol id="tl"></ol><button id="tx">關閉</button></div>
+<script>
+const A='assets/',$=s=>document.querySelector(s);
+const S='IMG_20261029_200858_1_2.jpg',M='IMG_20261024_163445_1.jpg';
+let G=[],cur=0,li=0;
+const im=(o,l)=>o.c?`<span class="cr" style="--r:${o.c[3]/o.c[4]}"><img src="${A+o.f}" alt="${o.a}" style="width:${o.c[0]/o.c[3]*100}%;left:${-o.c[1]/o.c[3]*100}%;top:${-o.c[2]/o.c[4]*100}%"></span>`:`<img ${l?'class="s" ':''}src="${A+o.f}" alt="${o.a}">`;
+const fig=(o,x='')=>`<button class="th ${x}" data-i="${G.push(o)-1}" aria-label="放大看：${o.a}">${im(o)}</button>`;
+const qa=(q,a)=>`<section class="c"><h3>${q}</h3><p>${a.replace(/\n/g,'</p><p>')}</p></section>`;
+const E=(d,f)=>d+'/'+encodeURIComponent(f);
+const mk=(d,fl,t)=>fl.map((f,i)=>({f:E(d,f),a:t+' 第 '+(i+1)+' 張',cap:t+' 第 '+(i+1)+' 張'}));
+const FS=mk('fullscreen',["01.png", "02.png", "03.png", "04.png", "05.png", "06.png", "07.png", "08.png"],'Mimi Pals 全螢幕貼圖').map((o,i)=>(o.a+='：'+["雙手比愛心", "拿著彩帶筒慶祝", "雙手合十", "握拳加油", "張開雙手", "雙手捧臉、驚訝", "開心握拳", "雙手比愛心、周圍有花朵"][i],o.cap=o.a,o));
+const AN=mk('animated',["00_撠_1.png", "01_1.png", "02_1.png", "03_1.png", "04_1.png", "05_1.png", "06_1.png", "07_1.png", "08_1.png"],'可愛豐哥 動態貼圖');
+const ST=mk('static',["00_撠_e38cef.png", "01_c22b30.png", "02_b65a4c.png", "03_e6d426.png", "04_4a624b.png", "05_ebff77.png", "06_ab538e.png", "07_8a37e1.png", "08_8dbca4.png", "09.png", "10.png", "11.png", "12.png", "13.png", "14.png", "15.png", "16.png"],'帥豐哥 靜態貼圖');
+const thx={f:E('fullscreen','03.png'),a:'「謝謝」貼圖：雙手合十的 Q 版女孩，周圍有飄動的花瓣',cap:'最滿意的一張：謝謝'};
+const Q=[AN[5],AN[7],AN[6],AN[3]];
+const PHA={"199208": "戴冠帽、穿黃色古裝的自拍", "199209": "戴紅色安全帽、穿救生衣，在室內泳池旁高舉船槳、站在立式划槳板旁", "199213": "戴眼鏡、圍著紅色花圍巾的自拍", "199215": "戴著插滿花朵的帽子、穿紅色上衣的自拍", "199216": "戴藍色頭巾、穿綠色服裝的自拍", "199218": "穿藍白舞衣、手持粉紅扇子，站在彩繪牆前", "199221": "戴著插花白帽、穿藍色花襯衫的自拍", "199226": "在藍色步道上單腳站立、舉手擺姿勢", "199227": "揹著背包，在刻字石碑前單腳站立擺姿勢", "199228": "蹲姿，背景有白色房屋與海", "199229": "穿黑色背心的正面照", "199231": "戴黑色帽子與眼鏡的自拍"};
+const PH=[["199208.jpg", "199209.jpg", "199213.jpg", "199215.jpg", "199216.jpg", "199218.jpg", "199221.jpg", "199226.jpg", "199227.jpg", "199228.jpg", "199229.jpg", "199231.jpg"].map(f=>({f:E('photos',f),a:PHA[f.replace('.jpg','')]})),[]][0];
+const ph=(f,a)=>({f,a});
+const fl=ph('IMG_20261003_143825.jpg','戴著插滿花朵的白色帽子微笑的自拍');
+const MORE=[ph('IMG_3948.jpeg','穿救生衣、戴帽子的人們坐在海上的獨木舟上比出勝利手勢'),ph('20260913_104629.jpg','在海邊上岸，手拿船槳、比出勝利手勢'),ph('1769951682092_2.jpg','穿粉紅與藍白服飾、手持粉紅扇子的扇舞表演'),ph('IMG_20261104_121612_1.jpg','在會議室裡戴眼鏡的自拍')];
+const byP=n=>PH.find(o=>o.f.includes(n));
+const PAIRS=[[byP('199213'),AN[3]],[byP('199215'),AN[6]],[fl,AN[7]]];
+const VD=[['1768554540739.mp4','展演影片 1'],['videos/'+"4ca7a9bd-6b99-49fb-9dda-ea3f800d1e38.mp4",'展演影片 2'],['videos/'+"6300354c-20bc-4a72-ab38-878a173e9b6d.mp4",'展演影片 3'],['videos/'+"e86b0d51-e364-46b2-85f0-b0d877858eba.mp4",'展演影片 4'],['videos/'+"e2f70e5b-5b5b-4b9b-82d2-bd2010bfc02d.mp4",'影片 5']];
+const P=[
+{t:'謝謝你來看我的貼圖',m:'首頁',h:()=>`<div class="hero">${fig(thx,'fl')}<p><b>LARRY 慶豐　AI LINE 貼圖創作心得</b></p><p>每天都當作最後一天，天天開心分秒不空過，行有能力，利益眾生</p><button id="go">開始翻頁</button></div>`},
+{t:'最大的收穫',h:()=>`<section class="c"><h3>思考訂定主題：這次 AI LINE 貼圖創作，帶給自己最大的收穫是什麼？</h3><p>這次創作讓我最大的收穫，是學會運用 AI 將自己的想法轉化成實際作品。從上傳照片、設計 Q 版人物、設定服裝與造型，到規劃貼圖表情、動作及動畫特效，每個步驟都讓我體驗到 AI 創作的便利與樂趣。</p><p>我也學會如何透過文字提示，清楚表達自己的需求，並且不斷調整指令，讓生成的作品更接近心中理想的樣子。</p><p>最重要的是，我發現 AI 不只是幫助我們完成作品的工具，更能激發創意、提升學習興趣，讓原本不熟悉設計的人，也有機會創作出屬於自己的 LINE 貼圖。</p></section><div class="g q">${Q.map(o=>fig(o)).join('')}</div>`},
+{k:'01　創作初心',t:'創作初心（上）',m:'01 創作初心（上）',h:()=>qa('為什麼想設計這組貼圖？','希望把自己的形象變成可愛的 Q 版角色，透過 AI 創作專屬貼圖，讓日常溝通更生動有趣，也留下屬於自己的創意作品。')+qa('角色選擇： 為什麼選擇這個人物作為貼圖主角？有什麼特別的意義？','「選擇自己作為貼圖主角，是希望將個人特色融入創作，打造獨一無二的專屬角色，讓貼圖更有紀念價值，也更能代表自己。')+`<div class="g q">${fig(Q[0])}</div>`},
+{k:'01　創作初心',t:'創作初心（下）',m:'01 創作初心（下）',h:()=>qa('主題發想： 為什麼選擇這些表情、動作或生活情境？','「我選擇這些主題，是因為它們貼近日常生活，涵蓋了愛、感謝、祝福、鼓勵及各種情緒，希望讓貼圖不只是可愛，更能成為傳遞情感與關懷的小幫手。」')+qa('創作期待： 希望透過這組貼圖，傳遞什麼樣的心情或訊息？','「希望透過可愛又生動的貼圖，傳遞愛、關懷、感謝與祝福，讓每一次聊天都充滿歡樂與溫度，為身邊的人帶來正能量！」')+`<div class="g q">${fig(Q[1])}</div>`},
+{k:'02　創作歷程',t:'創作歷程（上）',m:'02 創作歷程（上）',h:()=>qa('創作過程： 從靜態貼圖、動態貼圖到全螢幕貼圖，經歷了哪些創作階段？','「從靜態到動態，再到全螢幕動畫，讓我體驗到 AI 創作的多元可能，也感受到科技結合創意所帶來的樂趣與成就感！」')+qa('印象深刻： 哪一種貼圖的製作最讓你印象深刻？為什麼？','全螢幕貼圖最讓我印象深刻，因為需要設計連續畫面和特效變化，讓角色更生動，也讓我體驗到 AI 創作的樂趣與成就感。')+fig({f:M,c:[2576,64,419,2200,990],a:'電腦螢幕上顯示的 8 張全螢幕貼圖'})},
+{k:'02　創作歷程',t:'創作歷程（下）',m:'02 創作歷程（下）',h:()=>qa('挑戰突破： 創作過程遇到什麼困難？如何運用 AI 解決問題？','最大的挑戰是維持角色的一致性和畫面的連貫性，我透過不斷修改提詞、反覆生成與調整，運用 AI 解決問題，也提升了自己的創作能力。')+qa('成果展示： 分享最滿意的一張貼圖，說明它的特色與創作巧思。','這張貼圖的特色是以可愛的 Q 版角色為主角，搭配愛心飄浮的特效，營造出溫暖又甜蜜的氣氛。角色透過表情和動作傳達喜愛的心情，讓整張貼圖看起來更加活潑、生動。\n我的創作巧思是安排愛心從少到多、逐漸出現，再慢慢散開，讓畫面有連續變化的感覺，不只是單純放上一個愛心圖案。希望使用這張貼圖時，能讓收到的人感受到滿滿的愛與關心。')+fig({f:'1794358299641_image.png',a:'愛心 12 格分鏡：愛心由少變多，再慢慢散開'})+'<p class="cap">愛心從少到多，再慢慢散開</p>'},
+{k:'貼圖牆',t:'全螢幕貼圖',h:()=>`<h3>Mimi Pals 全螢幕貼圖</h3><div class="g w">${FS.map(o=>fig(o)).join('')}</div><p class="cap">點一下圖片可以放大</p>`},
+{k:'貼圖牆',t:'動態貼圖',h:()=>`<h3>可愛豐哥 動態貼圖</h3><div class="g w q">${AN.map(o=>fig(o)).join('')}</div><p class="cap">點一下圖片可以放大</p>`},
+{k:'貼圖牆',t:'靜態貼圖',h:()=>`<h3>帥豐哥 靜態貼圖</h3><div class="g w q">${ST.map(o=>fig(o)).join('')}</div><p class="cap">點一下圖片可以放大</p>`},
+{t:'我最滿意的一張',h:()=>`<section class="c"><h3>成果展示： 分享最滿意的一張貼圖</h3>${fig(thx,'big')}<p class="cap">最滿意的一張：謝謝</p></section>`},
+{k:'03　學習與成長',t:'學習與成長',h:()=>qa('從不熟悉到完成作品，我學會了什麼？','首先，我學會如何撰寫清楚的提示詞，讓 AI 了解自己的想法，生成符合需求的角色和畫面。其次，我學會如何設計角色的表情、動作、服裝和特效，也了解到靜態貼圖、動態效果和全螢幕貼圖在製作上的不同。\n最重要的是，我學會遇到不理想的成果時，不要輕易放棄，而是透過修改指令、反覆嘗試和調整來解決問題。我也體會到 AI 是創作的好幫手，但真正的創意和想法仍然來自自己。')},
+{t:'從照片到貼圖',h:()=>`<div class="g p">${PAIRS.map(([p,c])=>fig(p)+fig(c)+'<p class="lab">照片</p><p class="lab">Q 版</p>').join('')}</div>`},
+{t:'生活剪影',h:()=>`<div class="g ph">${PH.concat(MORE).map(o=>fig(o)).join('')}</div>`},
+{t:'參加展演',m:'參加展演影片',h:()=>VD.map(([f,t],i)=>`<section class="c"><h3>${t}</h3><button data-v="${i}">播放影片</button><div></div></section>`).join('')},
+{t:'謝謝你',h:()=>`<div class="hero">${fig(thx,'fl')}<section class="c"><p>這組貼圖，我常傳給大姊、妹妹、太太、女兒。希望看到的人，都覺得順心。</p></section><button id="go">回到首頁</button></div>`}
+];
+function show(n){n=Math.max(0,Math.min(P.length-1,n));cur=n;G=[];const p=P[n],pg=$('#pg');
+pg.innerHTML=(p.k?`<p class="k">${p.k}</p>`:'')+`<h1 tabindex="-1">${p.t}</h1>`+p.h();
+pg.classList.remove('in');void pg.offsetWidth;pg.classList.add('in');
+$('#no').textContent=`第 ${n+1} 頁，共 ${P.length} 頁`;$('#pv').disabled=!n;$('#nx').disabled=n==P.length-1;
+history.replaceState(null,'','#'+(n+1));scrollTo(0,0);pg.querySelector('h1').focus({preventScroll:true});
+const g=$('#go');if(g)g.onclick=()=>show(n?0:1);
+}
+function lb(i){li=(i+G.length)%G.length;const o=G[li];$('#lbc').innerHTML=im(o,1);$('#lbp').textContent=o.cap||'';$('#lb').classList.add('on');$('#lc').focus()}
+const cl=()=>{$('#lb').classList.remove('on');$('#toc').classList.remove('on')};
+document.addEventListener('click',e=>{const v=e.target.closest('[data-v]');if(v){v.nextElementSibling.innerHTML='<video controls playsinline autoplay src="'+A+VD[+v.dataset.v][0]+'"></video>';v.hidden=true}const t=e.target.closest('[data-i]');if(t)lb(+t.dataset.i)});
+$('#pv').onclick=()=>show(cur-1);$('#nx').onclick=()=>show(cur+1);$('#home').onclick=()=>show(0);
+$('#lp').onclick=()=>lb(li-1);$('#ln').onclick=()=>lb(li+1);$('#lc').onclick=cl;$('#tx').onclick=cl;
+$('#tc').onclick=()=>{$('#tl').innerHTML=P.map((p,i)=>`<li><button data-n="${i}">第 ${i+1} 頁　${p.m||p.t}</button></li>`).join('');$('#toc').classList.add('on');$('#tx').focus()};
+$('#tl').onclick=e=>{const b=e.target.closest('[data-n]');if(b){cl();show(+b.dataset.n)}};
+document.addEventListener('keydown',e=>{const o=$('#lb').classList.contains('on');
+if(e.key=='Escape')cl();else if(e.key=='ArrowRight')o?lb(li+1):show(cur+1);else if(e.key=='ArrowLeft')o?lb(li-1):show(cur-1)});
+let sx,sy;document.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(sx==null||e.target.closest('video,#toc'))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+if(Math.abs(dx)>70&&Math.abs(dy)<50){const d=dx<0?1:-1;$('#lb').classList.contains('on')?lb(li+d):show(cur+d)}},{passive:true});
+document.addEventListener('error',e=>{if(e.target.tagName=='IMG')$('#warn').hidden=false},true);
+show((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
